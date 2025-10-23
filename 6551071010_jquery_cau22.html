@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng ký CV</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: white;
+        padding: 20px;
+      }
+
+      .form-container {
+        background-color: #fff;
+        padding: 20px;
+        width: 400px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+      }
+
+      h2 {
+        text-align: center;
+      }
+
+      input,
+      select,
+      button {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 5px;
+        border: 1px solid #aaa;
+        border-radius: 3px;
+      }
+
+      .skills {
+        margin-top: 10px;
+      }
+
+      .skill-item {
+        margin-bottom: 8px;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background-color: #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .progress {
+        height: 100%;
+        background-color: #4caf50;
+        width: 0%;
+        transition: width 0.3s;
+      }
+
+      .btn {
+        background-color: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 3px;
+      }
+
+      .btn:hover {
+        background-color: green;
+      }
+
+      .output {
+        background-color: white;
+        padding: 20px;
+        margin: 20px auto;
+        width: 400px;
+        border: 1px solid #ccc;
+        display: none;
+      }
+
+      .output h3 {
+        text-align: center;
+      }
+
+      .avatar {
+        width: 80px;
+        display: block;
+        margin: 10px auto;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Đăng ký CV</h2>
+      <label>Họ và tên</label>
+      <input type="text" id="name" />
+
+      <label>Địa chỉ</label>
+      <input type="text" id="address" />
+
+      <label>Điện thoại</label>
+      <input type="text" id="phone" />
+
+      <label>Email</label>
+      <input type="text" id="email" />
+
+      <label>Nghề nghiệp</label>
+      <input type="text" id="job" />
+
+      <label>Ảnh đại diện</label>
+      <input type="file" id="avatar" accept="image/*" />
+
+      <hr />
+
+      <h4>Kỹ năng</h4>
+      <input type="text" id="skillName" placeholder="Tên kỹ năng" />
+      <input
+        type="number"
+        id="skillLevel"
+        placeholder="Mức độ (0-100)"
+        min="0"
+        max="100"
+        step="10"
+      />
+      <button id="addSkill" class="btn">Thêm</button>
+
+      <div id="skillList" class="skills"></div>
+
+      <button id="submit" class="btn">Đăng ký</button>
+    </div>
+
+    <div id="cvResult" class="output">
+      <img id="cvAvatar" class="avatar" src="" alt="Avatar" />
+      <h3 id="cvName"></h3>
+      <p><b>Địa chỉ:</b> <span id="cvAddress"></span></p>
+      <p><b>Điện thoại:</b> <span id="cvPhone"></span></p>
+      <p><b>Email:</b> <span id="cvEmail"></span></p>
+      <p><b>Nghề nghiệp:</b> <span id="cvJob"></span></p>
+      <h4>Kỹ năng</h4>
+      <div id="cvSkills"></div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        var skills = [];
+
+        // Khi nhấn "Thêm kỹ năng"
+        $("#addSkill").click(function () {
+          var name = $("#skillName").val().trim();
+          var level = $("#skillLevel").val();
+
+          if (name === "" || level === "") {
+            alert("Vui lòng nhập tên kỹ năng và mức độ!");
+            return;
+          }
+
+          skills.push({ name: name, level: level });
+
+          $("#skillList").append(
+            "<div class='skill-item'>" + name + " - " + level + "%" + "</div>"
+          );
+
+          $("#skillName").val("");
+          $("#skillLevel").val("");
+        });
+
+        // Khi nhấn "Đăng ký"
+        $("#submit").click(function () {
+          var name = $("#name").val();
+          var address = $("#address").val();
+          var phone = $("#phone").val();
+          var email = $("#email").val();
+          var job = $("#job").val();
+          var avatarFile = $("#avatar")[0].files[0];
+
+          if (!name || !email) {
+            alert("Vui lòng nhập ít nhất Họ tên và Email!");
+            return;
+          }
+
+          $("#cvName").text(name);
+          $("#cvAddress").text(address);
+          $("#cvPhone").text(phone);
+          $("#cvEmail").text(email);
+          $("#cvJob").text(job);
+
+          // Hiển thị ảnh đại diện nếu có
+          if (avatarFile) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+              $("#cvAvatar").attr("src", e.target.result);
+            };
+            reader.readAsDataURL(avatarFile);
+          }
+
+          // Hiển thị kỹ năng
+          $("#cvSkills").empty();
+          skills.forEach(function (s) {
+            var skillBar = `
+        <p>${s.name}</p>
+        <div class="progress-bar">
+          <div class="progress" style="width:${s.level}%"></div>
+        </div>`;
+            $("#cvSkills").append(skillBar);
+          });
+
+          $("#cvResult").slideDown(400);
+        });
+      });
+    </script>
+  </body>
+</html>

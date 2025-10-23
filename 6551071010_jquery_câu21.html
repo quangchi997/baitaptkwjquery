@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Work To-Do List</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #0099cc;
+        color: white;
+        text-align: center;
+        padding-top: 50px;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 5px;
+      }
+
+      p {
+        font-size: 14px;
+        margin: 3px 0;
+      }
+
+      .todo-container {
+        background-color: #00bcd4;
+        width: 400px;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+
+      input {
+        width: 80%;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      button#add {
+        background-color: #006699;
+        border: none;
+        color: white;
+        padding: 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      ul {
+        list-style-type: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+
+      li {
+        background-color: #66cc99;
+        color: white;
+        margin: 5px 0;
+        padding: 10px;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      li.done {
+        text-decoration: line-through;
+        background-color: #999;
+      }
+
+      .delete {
+        background-color: transparent;
+        border: none;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .delete:hover {
+        color: #ff3333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>WORK TO-DOS</h1>
+    <p style="color: yellow">
+      Enter text into the input field to add items to your list.
+    </p>
+    <p style="color: #66cc99">Click the item to mark it as complete.</p>
+    <p style="color: gray">Click the "X" to remove the item from your list.</p>
+
+    <div class="todo-container">
+      <input type="text" id="newItem" placeholder="New item..." />
+      <button id="add">+</button>
+
+      <ul id="todoList">
+        <li>Làm Bài Tập Làm Thêm <button class="delete">X</button></li>
+        <li style="background-color: #0099cc">
+          Học Lập Trình Web <button class="delete">X</button>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        // Thêm công việc mới
+        $("#add").click(function () {
+          var newItem = $("#newItem").val().trim();
+          if (newItem !== "") {
+            $("#todoList").append(
+              "<li>" + newItem + " <button class='delete'>X</button></li>"
+            );
+            $("#newItem").val(""); // xóa nội dung input
+          }
+        });
+
+        // Thêm bằng phím Enter
+        $("#newItem").keypress(function (e) {
+          if (e.which === 13) {
+            // 13 = Enter
+            $("#add").click();
+          }
+        });
+
+        // Đánh dấu hoàn thành khi click vào công việc
+        $("#todoList").on("click", "li", function (e) {
+          if (!$(e.target).hasClass("delete")) {
+            // tránh khi bấm nút X
+            $(this).toggleClass("done");
+          }
+        });
+
+        // Xóa công việc
+        $("#todoList").on("click", ".delete", function () {
+          $(this)
+            .parent()
+            .fadeOut(300, function () {
+              $(this).remove();
+            });
+        });
+      });
+    </script>
+  </body>
+</html>
